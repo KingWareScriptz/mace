@@ -1,0 +1,51 @@
+name: Build & Release JAR
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.8'
+
+      - name: Grant execute permission
+        run: chmod +x gradlew 2>/dev/null || gradle wrapper --gradle-version 8.8
+
+      - name: Build with Gradle
+        run: ./gradlew build --no-daemon
+
+      - name: Upload JAR artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: spear-mace-combo-jar
+          path: build/libs/spear-mace-combo-*.jar
+          if-no-files-found: error
+
+      - name: Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: "Spear → Mace Combo v1.0.0"
+          files: build/libs/spear-mace-combo-*.jar
+          generate_release_notes: false
+          body: |
+            Auto-built by GitHub Actions.
+            Drop `spear-mace-combo-1.0.0.jar` into `.minecraft/mods/`
+            Requires Fabric Loader + Fabric API for MC 1.21.1

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "spearmace",
+  "version": "${version}",
+  "name": "Spear Mace Combo",
+  "description": "Automatically executes a spear-to-mace combo on successful hits",
+  "authors": ["aoks"],
+  "contact": {},
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.aoks.spearmace.SpearMaceMod"
+    ]
+  },
+  "mixins": [
+    "spearmace.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "fabric-api": "*",
+    "minecraft": "~1.21.1",
+    "java": ">=21"
+  }
+}
